@@ -12,6 +12,10 @@ class AuthController extends Controller
     public function login()
     {
         if (session()->has('id_user')) {
+            if (session('role') === 'admin') {
+                return redirect()->route('admin.dashboard');
+            }
+
             return redirect()->route('home');
         }
 
@@ -34,9 +38,16 @@ class AuthController extends Controller
         }
 
         if ($user->status !== 'active') {
-            return back()->with('error', 'Akun kamu tidak aktif. Silakan hubungi administrator.');
+            return back()->with(
+                'error',
+                'Akun kamu tidak aktif. Silakan hubungi administrator.'
+            );
         }
 
+        // Regenerasi session untuk keamanan
+        $request->session()->regenerate();
+
+        // Simpan session pengguna
         session([
             'id_user' => $user->id,
             'username' => $user->email,
@@ -44,6 +55,7 @@ class AuthController extends Controller
             'role' => $user->role,
         ]);
 
+        // Redirect berdasarkan role
         if ($user->role === 'admin') {
             return redirect()->route('admin.dashboard');
         }
@@ -51,17 +63,10 @@ class AuthController extends Controller
         return redirect()->route('home');
     }
 
-    public function logout()
+    public function logout(Request $request)
     {
-        session()->forget([
-            'id_user',
-            'username',
-            'nama',
-            'role',
-        ]);
-
-        session()->invalidate();
-        session()->regenerateToken();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
         return redirect()->route('home')
             ->with('success', 'Kamu berhasil logout.');

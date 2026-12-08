@@ -9,8 +9,8 @@
     /* ---------- Gambar kamar ---------- */
     $primaryImage = $room->images->firstWhere('is_primary', 1) ?? $room->images->first();
     $imageUrl = $primaryImage
-        ? asset('home/admin/' . $primaryImage->image)
-        : asset('home/admin/icon-bromo2.jpg');
+        ? asset('umum/images/' . $primaryImage->image)
+        : asset('umum/images/icon-bromo2.jpg');
 
     /* ---------- Tanggal & tamu ---------- */
     $checkInDate  = Carbon::parse($check_in)->startOfDay();

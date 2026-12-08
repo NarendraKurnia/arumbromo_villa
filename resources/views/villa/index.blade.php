@@ -8,7 +8,7 @@
 
         <div class="absolute inset-0 opacity-30">
             <img
-                src="{{ asset('home/admin/icon-bromo2.jpg') }}"
+                src="{{ asset('umum/images/icon-bromo2.jpg') }}"
                 alt="Arum Bromo Villas"
                 class="h-full w-full object-cover"
             >
@@ -82,7 +82,7 @@
                             @if ($foto)
 
                                 <img
-                                    src="{{ asset('home/admin/' . $foto->image) }}"
+                                    src="{{ asset('umum/images/' . $foto->image) }}"
                                     alt="{{ $villa->name }}"
                                     loading="lazy"
                                     class="h-full w-full object-cover transition duration-700 group-hover:scale-105"

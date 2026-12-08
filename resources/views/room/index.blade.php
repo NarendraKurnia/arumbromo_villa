@@ -5,7 +5,7 @@
     
     {{-- HERO --}}
     <section class="relative overflow-hidden bg-brand-black pt-[var(--header-h)] text-white">
-        <img src="{{ asset('home/admin/icon-bromo2.jpg') }}" alt="Arum Bromo Villas"
+        <img src="{{ asset('umum/images/icon-bromo2.jpg') }}" alt="Arum Bromo Villas"
              class="absolute inset-0 h-full w-full object-cover opacity-40">
         <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-black/40 to-black/30"></div>
 
@@ -180,7 +180,7 @@
                         {{-- Foto --}}
                         <a href="{{ route('room.detail', $room->slug) }}" class="relative block aspect-[4/3] overflow-hidden bg-gray-100">
                             @if ($foto)
-                                <img src="{{ asset('home/admin/' . $foto->image) }}"
+                                <img src="{{ asset('umum/images/' . $foto->image) }}"
                                      alt="{{ $room->name }}" loading="lazy"
                                      class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
                             @else

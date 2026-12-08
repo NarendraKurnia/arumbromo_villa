@@ -215,7 +215,7 @@
                     @if ($roomImage)
 
                         <img
-                            src="{{ asset('home/admin/' . $roomImage->image) }}"
+                            src="{{ asset('umum/images/' . $roomImage->image) }}"
                             alt="{{ $room->name }}"
                             loading="lazy"
                             class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"

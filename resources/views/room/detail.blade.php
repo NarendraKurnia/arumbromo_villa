@@ -54,7 +54,7 @@
                         @if ($fotoUtama)
 
                             <img
-                                src="{{ asset('home/admin/' . $fotoUtama->image) }}"
+                                src="{{ asset('umum/images/' . $fotoUtama->image) }}"
                                 alt="{{ $room->name }}"
                                 class="h-full w-full object-cover"
                             >
@@ -80,7 +80,7 @@
                                 <div class="aspect-[4/3] overflow-hidden rounded-md">
 
                                     <img
-                                        src="{{ asset('home/admin/' . $image->image) }}"
+                                        src="{{ asset('umum/images/' . $image->image) }}"
                                         alt="{{ $room->name }}"
                                         loading="lazy"
                                         class="h-full w-full object-cover"

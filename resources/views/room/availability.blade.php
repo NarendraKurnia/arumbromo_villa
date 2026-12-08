@@ -2,7 +2,7 @@
 @include('layout.header')
 
 <section class="relative overflow-hidden bg-brand-black pt-[var(--header-h)] text-white">
-        <img src="{{ asset('home/admin/icon-bromo2.jpg') }}" alt="Arum Bromo Villas"
+        <img src="{{ asset('umum/images/icon-bromo2.jpg') }}" alt="Arum Bromo Villas"
              class="absolute inset-0 h-full w-full object-cover opacity-40">
         <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-black/40 to-black/30"></div>
 
@@ -96,7 +96,7 @@
                         @if($primaryImage)
 
                             <img
-                                src="{{ asset('home/admin/' . $primaryImage->image) }}"
+                                src="{{ asset('umum/images/' . $primaryImage->image) }}"
                                 alt="{{ $room->name }}"
                                 class="w-full h-full object-cover">
 

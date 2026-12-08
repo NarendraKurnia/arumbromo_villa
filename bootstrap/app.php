@@ -16,6 +16,9 @@ return Application::configure(basePath: dirname(__DIR__))
     $middleware->alias([
         'user.session' => \App\Http\Middleware\CheckUserSession::class,
         'admin' => \App\Http\Middleware\CheckAdmin::class,
+        // Middleware administrator
+        'admin.session' => \App\Http\Middleware\CheckAdminSession::class,
+        'admin.owner' => \App\Http\Middleware\CheckAdminOwner::class,
     ]);
 
     $middleware->validateCsrfTokens(except: [
